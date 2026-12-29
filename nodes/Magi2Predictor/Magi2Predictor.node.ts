@@ -26,6 +26,7 @@ function buildPayload(
     aspect_ratio: get('aspect_ratio'),
     duration: get('duration'),
     generate_audio: get('generate_audio'),
+    resolution: get('resolution'),
   };
 
   if (category === 'textToVideo') {
@@ -168,6 +169,18 @@ export class Magi2Predictor implements INodeType {
           { value: '21:9', name: '21:9 (Ultrawide)' },
         ],
         default: '16:9',
+      },
+      {
+        displayName: 'Resolution',
+        name: 'resolution',
+        type: 'options',
+        description: 'Spicy, 540p and 720p prompts are limited to 8000 characters',
+        options: [
+          { value: '1080p', name: '1080p' },
+          { value: '720p', name: '720p' },
+          { value: '540p', name: '540p' },
+        ],
+        default: '1080p',
       },
       {
         displayName: 'Duration (seconds)',
